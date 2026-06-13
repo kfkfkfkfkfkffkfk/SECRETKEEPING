@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secured Page</title>
+    <style>
+        /* General page styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Password Login Screen */
+        #login-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 300px;
+        }
+
+        #login-container h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        #password-input {
+            width: 90%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        #submit-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #error-msg {
+            color: red;
+            font-size: 14px;
+            display: none;
+            margin-top: 10px;
+        }
+
+        /* Main Content Screen (Hidden until unlocked) */
+        #main-content {
+            display: none;
+            text-align: center;
+        }
+
+        /* Popup / Modal Styling */
+        #modal-overlay {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        #modal-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        #close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #777;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        #close-btn:hover {
+            color: #d9534f;
+        }
+
+        .message-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-container">
+        <h2>Enter Password</h2>
+        <input type="password" id="password-input" placeholder="Enter password">
+        <br>
+        <button id="submit-btn" onclick="checkPassword()">Enter</button>
+        <div id="error-msg">Incorrect password.</div>
+    </div>
+
+    <div id="main-content">
+        <h1>Unlocked</h1>
+        <p>There is nothing else on this page.</p>
+    </div>
+
+    <div id="modal-overlay">
+        <div id="modal-box">
+            <span id="close-btn" onclick="closePopup()">✖</span>
+            <p class="message-text">
+                Levi, my mom told me to keep this from u, but im not so do not tell anyone or make a fuss about it to ur mom ok? she wants u to join our school my mom and she has convinced 3 other families to join our last school and that place was horrid  and they knew and usually when my mom suggests schools it is not good ur mom kind of was like well that might be an option for next year and so she asked my mom to ask the owner if u come come for free because of ur situation some schools let that happen its like a scholarship thing so the owner said yes so i am afraid that will be an option for u next year so tell ur mom sometime that u want to just do legacy because sure it might seem great but it is not and also there is double ur work and distractingness at my school, so just stick with legacy.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Check the password
+        function checkPassword() {
+            const pass = document.getElementById('password-input').value;
+            
+            if (pass === 'happymeal') {
+                // Hide login, show main content
+                document.getElementById('login-container').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                
+                // Check if the popup should be shown
+                triggerPopup();
+            } else {
+                // Show error
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        // Trigger the popup if it hasn't been closed before
+        function triggerPopup() {
+            // Check the browser's local storage for our 'dismissed' key
+            const isDismissed = localStorage.getItem('leviMessageDismissed');
+            
+            if (!isDismissed) {
+                // If it doesn't exist, show the modal
+                document.getElementById('modal-overlay').style.display = 'flex';
+            }
+        }
+
+        // Close the popup and save the setting so it doesn't return
+        function closePopup() {
+            // Hide the overlay
+            document.getElementById('modal-overlay').style.display = 'none';
+            
+            // Save a flag in local storage so it never pops up again on this browser
+            localStorage.setItem('leviMessageDismissed', 'true');
+        }
+
+        // Allow pressing "Enter" key to submit password
+        document.getElementById("password-input").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                checkPassword();
+            }
+        });
+    </script>
+
+</body>
+</html>
