@@ -3,187 +3,236 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secured Page</title>
+    <title>Private Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* General page styling */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f2f5;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+            font-family: 'Inter', system_ui, sans-serif;
         }
-
-        /* Password Login Screen */
-        #login-container {
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            width: 300px;
+        
+        .modal {
+            animation: fadeInScale 0.2s ease forwards;
         }
-
-        #login-container h2 {
-            margin-top: 0;
-            color: #333;
-        }
-
-        #password-input {
-            width: 90%;
-            padding: 10px;
-            margin: 15px 0;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 16px;
-        }
-
-        #submit-btn {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        #submit-btn:hover {
-            background-color: #0056b3;
-        }
-
-        #error-msg {
-            color: red;
-            font-size: 14px;
-            display: none;
-            margin-top: 10px;
-        }
-
-        /* Main Content Screen (Hidden until unlocked) */
-        #main-content {
-            display: none;
-            text-align: center;
-        }
-
-        /* Popup / Modal Styling */
-        #modal-overlay {
-            display: none; /* Hidden by default */
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.6);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        #modal-box {
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-            width: 80%;
-            max-width: 500px;
-            position: relative;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        #close-btn {
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            font-size: 24px;
-            font-weight: bold;
-            color: #777;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        #close-btn:hover {
-            color: #d9534f;
-        }
-
-        .message-text {
-            font-size: 16px;
-            line-height: 1.6;
-            color: #333;
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
     </style>
 </head>
-<body>
-
-    <div id="login-container">
-        <h2>Enter Password</h2>
-        <input type="password" id="password-input" placeholder="Enter password">
-        <br>
-        <button id="submit-btn" onclick="checkPassword()">Enter</button>
-        <div id="error-msg">Incorrect password.</div>
+<body class="bg-zinc-950 text-white">
+    <!-- Password Screen -->
+    <div id="password-screen" class="min-h-screen flex items-center justify-center bg-zinc-950">
+        <div class="w-full max-w-md px-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+                <div class="text-center mb-8">
+                    <div class="w-12 h-12 bg-zinc-800 rounded-2xl mx-auto mb-4 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V9a4 4 0 00-8 0v3" />
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-semibold tracking-tight">Private Access</h1>
+                    <p class="text-zinc-400 text-sm mt-2">Enter password to continue</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <input 
+                            type="password" 
+                            id="password-input"
+                            class="w-full bg-zinc-950 border border-zinc-700 focus:border-zinc-500 text-white px-4 py-3 rounded-2xl outline-none transition-colors"
+                            placeholder="Enter password"
+                            onkeyup="if (event.key === 'Enter') checkPassword()"
+                        >
+                    </div>
+                    
+                    <button 
+                        onclick="checkPassword()"
+                        class="w-full bg-white hover:bg-zinc-200 transition-colors text-zinc-950 font-semibold py-3 rounded-2xl"
+                    >
+                        Access
+                    </button>
+                    
+                    <p id="error-message" class="text-red-400 text-sm text-center hidden">Incorrect password</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div id="main-content">
-        <h1>Unlocked</h1>
-        <p>There is nothing else on this page.</p>
+    <!-- Main Content (shown after password) -->
+    <div id="main-content" class="hidden min-h-screen bg-zinc-950">
+        <div class="max-w-2xl mx-auto pt-12 px-6">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-3xl font-semibold tracking-tight">Private Area</h1>
+                    <p class="text-zinc-400 text-sm">Welcome back</p>
+                </div>
+                <button onclick="logout()" 
+                        class="text-sm px-4 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-2xl text-zinc-300 transition-colors">
+                    Log out
+                </button>
+            </div>
+            
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+                <p class="text-zinc-300">
+                    You have successfully accessed the private content.
+                </p>
+            </div>
+        </div>
     </div>
 
-    <div id="modal-overlay">
-        <div id="modal-box">
-            <span id="close-btn" onclick="closePopup()">✖</span>
-            <p class="message-text">
-                Levi, my mom told me to keep this from u, but im not so do not tell anyone or make a fuss about it to ur mom ok? she wants u to join our school my mom and she has convinced 3 other families to join our last school and that place was horrid  and they knew and usually when my mom suggests schools it is not good ur mom kind of was like well that might be an option for next year and so she asked my mom to ask the owner if u come come for free because of ur situation some schools let that happen its like a scholarship thing so the owner said yes so i am afraid that will be an option for u next year so tell ur mom sometime that u want to just do legacy because sure it might seem great but it is not and also there is double ur work and distractingness at my school, so just stick with legacy.
-            </p>
+    <!-- The Message Modal -->
+    <div id="message-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-3xl w-full max-w-lg modal">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 pt-6 pb-4">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-8 h-8 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                    <h2 class="font-semibold text-lg">Important Message</h2>
+                </div>
+                <button onclick="dismissMessage()" 
+                        class="w-9 h-9 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-2xl transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6h12v12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Message Content -->
+            <div class="px-6 pb-6 max-h-[400px] overflow-y-auto">
+                <div class="prose prose-invert text-[15px] leading-relaxed text-zinc-200">
+                    <p>Levi, my mom told me to keep this from u, but im not so do not tell anyone or make a fuss about it to ur mom ok?</p>
+                    
+                    <p>she wants u to join our school my mom and she has convinced 3 other families to join our last school and that place was horrid and they knew and usually when my mom suggests schools it is not good ur mom kind of was like well that might be an option for next year and so she asked my mom to ask the owner if u come come for free because of ur situation some schools let that happen its like a scholarship thing so the owner said yes so i am afraid that will be an option for u next year.</p>
+                    
+                    <p>so tell ur mom sometime that u want to just do legacy because sure it might seem great but it is not and also there is double ur work and distractingness at my school, so just stick with legacy.</p>
+                    
+                    <p>also my mom said that ur mom is gonna ask u about a shadow day say no trust it is not worth it just stick to legacy ok, will u do that for me?</p>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="border-t border-zinc-700 px-6 py-4 flex justify-end">
+                <button onclick="dismissMessage()" 
+                        class="px-5 py-2 text-sm font-medium bg-white text-zinc-900 rounded-2xl hover:bg-zinc-100 transition-colors">
+                    I understand
+                </button>
+            </div>
         </div>
     </div>
 
     <script>
-        // Check the password
+        // Tailwind script
+        function initializeTailwind() {
+            // Already using CDN, no need for extra config
+        }
+
+        // Check password
         function checkPassword() {
-            const pass = document.getElementById('password-input').value;
+            const passwordInput = document.getElementById('password-input');
+            const errorMessage = document.getElementById('error-message');
+            const passwordScreen = document.getElementById('password-screen');
+            const mainContent = document.getElementById('main-content');
             
-            if (pass === 'happymeal') {
-                // Hide login, show main content
-                document.getElementById('login-container').style.display = 'none';
-                document.getElementById('main-content').style.display = 'block';
+            const enteredPassword = passwordInput.value.trim();
+            
+            if (enteredPassword.toLowerCase() === 'happymeal') {
+                // Correct password
+                passwordScreen.style.display = 'none';
+                mainContent.classList.remove('hidden');
+                mainContent.classList.add('block');
                 
-                // Check if the popup should be shown
-                triggerPopup();
+                // Check if message should be shown
+                showMessageIfNeeded();
+                
+                // Clear the input
+                passwordInput.value = '';
+                errorMessage.classList.add('hidden');
             } else {
-                // Show error
-                document.getElementById('error-msg').style.display = 'block';
+                // Wrong password
+                errorMessage.classList.remove('hidden');
+                passwordInput.value = '';
+                
+                // Shake effect
+                passwordInput.classList.add('border-red-500');
+                setTimeout(() => {
+                    passwordInput.classList.remove('border-red-500');
+                }, 800);
             }
         }
 
-        // Trigger the popup if it hasn't been closed before
-        function triggerPopup() {
-            // Check the browser's local storage for our 'dismissed' key
-            const isDismissed = localStorage.getItem('leviMessageDismissed');
+        // Show the message modal only if it hasn't been dismissed
+        function showMessageIfNeeded() {
+            const modal = document.getElementById('message-modal');
+            const dismissed = localStorage.getItem('message_dismissed');
             
-            if (!isDismissed) {
-                // If it doesn't exist, show the modal
-                document.getElementById('modal-overlay').style.display = 'flex';
+            if (!dismissed) {
+                // Show modal after a short delay for better UX
+                setTimeout(() => {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }, 600);
             }
         }
 
-        // Close the popup and save the setting so it doesn't return
-        function closePopup() {
-            // Hide the overlay
-            document.getElementById('modal-overlay').style.display = 'none';
+        // Dismiss the message permanently (for this browser)
+        function dismissMessage() {
+            const modal = document.getElementById('message-modal');
             
-            // Save a flag in local storage so it never pops up again on this browser
-            localStorage.setItem('leviMessageDismissed', 'true');
+            // Hide the modal
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            
+            // Save to localStorage so it never appears again on this browser
+            localStorage.setItem('message_dismissed', 'true');
         }
 
-        // Allow pressing "Enter" key to submit password
-        document.getElementById("password-input").addEventListener("keypress", function(event) {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                checkPassword();
+        // Optional: Logout function (returns to password screen)
+        function logout() {
+            const passwordScreen = document.getElementById('password-screen');
+            const mainContent = document.getElementById('main-content');
+            const modal = document.getElementById('message-modal');
+            
+            // Hide main content and modal
+            mainContent.classList.add('hidden');
+            mainContent.classList.remove('block');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            
+            // Show password screen again
+            passwordScreen.style.display = 'flex';
+        }
+
+        // Initialize everything
+        function initialize() {
+            initializeTailwind();
+            
+            // Focus password input automatically
+            const passwordInput = document.getElementById('password-input');
+            if (passwordInput) {
+                setTimeout(() => {
+                    passwordInput.focus();
+                }, 300);
             }
-        });
+            
+            // Optional: If someone already dismissed the message, we still require password
+            // The message only shows after successful password entry (if not dismissed)
+        }
+
+        // Start the app
+        initialize();
     </script>
-
 </body>
 </html>
